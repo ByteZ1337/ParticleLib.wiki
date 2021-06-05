@@ -3,7 +3,7 @@
 ---
 # Quick Explanation With Example
 
-ParticleTasks are the most efficient and elegant way to repeatingly display particles. As an example, let's look at a very inefficient method which even lags the server when used excessively:
+ParticleTasks are the most efficient and elegant way to repeatedly display particles. As an example, let's look at a very inefficient method which even lags the server when used excessively:
 
 ```java
 public void displayCube(World world, Vector start, Vector end) {
