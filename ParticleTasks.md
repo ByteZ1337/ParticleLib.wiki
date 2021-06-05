@@ -57,7 +57,7 @@ A GlobalTask is the simplest implementation of the ParticleTask class. It displa
 
 ## TargetedTask
 
-TargetedTasks are tasks that only target a predefined list of players. Please note that this implementation currently saves a collection of players, not UUIDS! So if a player rejoins, he won't be able to see the particles. However, because of the JVMs reference implementation, this can be used to directly link to the reference of an object.
+TargetedTasks are tasks that only target a predefined list of players. Please note that this implementation currently saves a collection of players, not UUIDS! So if a player rejoins, they won't be able to see the particles. However, because of the JVMs reference implementation, this can be used to directly link to the reference of an object.
 
 ## SingularTask
 
