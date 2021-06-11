@@ -1,6 +1,3 @@
-# ! This is not implemented in the current version (1.5.1) !
-# ! It will be added with the next minecraft update (1.17) !
----
 # Quick Explanation With Example
 
 ParticleTasks are the most efficient and elegant way to repeatedly display particles. As an example, let's look at a very inefficient method which even lags the server when used excessively:
