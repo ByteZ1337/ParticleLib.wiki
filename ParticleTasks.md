@@ -22,7 +22,7 @@ To progressively display this cube, this method has to be called every few ticks
 Instead of the above code, we can start a new ``GlobalTask``. A GlobalTask is a repeating task that sends the given particles to every player.
 
 ```java
-public void startCubeTask(World world, Vector start, Vector end) {
+public int startCubeTask(World world, Vector start, Vector end) {
   List<Object> packets = new ArrayList<>();
   ParticleBuilder particle = new ParticleBuilder(ParticleEffect.FLAME);
   for (int x = start.getBlockX(); x <= end.getBlockX(); ++x) {
