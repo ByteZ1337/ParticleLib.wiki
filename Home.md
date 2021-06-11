@@ -7,7 +7,7 @@ Welcome to the ParticleLib wiki! This wiki is currently a work in progress!
     <dependency>
         <groupId>xyz.xenondevs</groupId>
         <artifactId>particle</artifactId>
-        <version>1.5.1</version>
+        <version>1.6.1</version>
     </dependency>
 </dependencies>
 ```
@@ -16,6 +16,6 @@ Welcome to the ParticleLib wiki! This wiki is currently a work in progress!
 
 ```groovy
 dependencies {
-    implementation 'xyz.xenondevs:particle:1.5.1'
+    implementation 'xyz.xenondevs:particle:1.6.1'
 }
 ```
