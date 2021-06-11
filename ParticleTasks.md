@@ -32,9 +32,14 @@ public int startCubeTask(World world, Vector start, Vector end) {
       }
     }
   }
-  ParticleTask task = new GlobalTask(packets, 5); // Create a new GlobalTask with a tick delay of 5
-  return TaskManager.getTaskManager().startTask(task); // Start the new task and return the id
+  return TaskManager.startGlobalTask(packets, 5); // Start a new task and return the id
 }
+```
+
+Or the old fashioned way:
+```java
+ParticleTask task = new GlobalTask(packets, 5); // Create a new GlobalTask with a tick delay of 5
+return TaskManager.getTaskManager().startTask(task); // Start the new task and return the id
 ```
 
 This method will start a new ParticleTask that displays a cube of flame particles every 5 ticks. The return value is the id of the task, which can be used to cancel the timer at any time (see ``TaskManager#stopTask``).
