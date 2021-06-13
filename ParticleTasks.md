@@ -39,7 +39,7 @@ ParticleTask task = new GlobalTask(packets, 5); // Create a new GlobalTask with 
 return TaskManager.getTaskManager().startTask(task); // Start the new task and return the id
 ```
 
-This method will start a new ParticleTask that displays a cube of flame particles every 5 ticks. The return value is the id of the task, which can be used to cancel the timer at any time (see ``TaskManager#stopTask``).
+This method will start a new ParticleTask that displays a cube of flame particles every 5 ticks. The return value is the id of the task, which can be used to cancel the timer at any time (see [TaskManager#stopTask](https://xenondevs.xyz/particledoc/xyz/xenondevs/particle/task/TaskManager.html#stopTask-int-)).
 
 # Currently built-in ParticleTask implementations
 
