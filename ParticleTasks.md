@@ -16,7 +16,7 @@ public void displayCube(World world, Vector start, Vector end) {
 
 To progressively display this cube, this method has to be called every few ticks. This will lead to high CPU time and lag because the packets are rebuilt for every run. Also, the PlayerConnection has to be retrieved for every particle which also causes delay (Even with the ConnectionCache).
 
-Instead of the above code, we can start a new ``GlobalTask``. A GlobalTask is a repeating task that sends the given particles to every player.
+Instead of the above code, we can start a new ``WorldTask``. A WorldTask is a repeating task that sends the given particles to every player in a specific world.
 
 ```java
 public int startCubeTask(World world, Vector start, Vector end) {
@@ -29,13 +29,13 @@ public int startCubeTask(World world, Vector start, Vector end) {
       }
     }
   }
-  return TaskManager.startGlobalTask(packets, 5); // Start a new task and return the id
+  return TaskManager.startWorldTask(packets, 5, world); // Start a new task and return the id
 }
 ```
 
 Or the old fashioned way:
 ```java
-ParticleTask task = new GlobalTask(packets, 5); // Create a new GlobalTask with a tick delay of 5
+ParticleTask task = new WorldTask(packets, 5, world); // Create a new GlobalTask with a tick delay of 5
 return TaskManager.getTaskManager().startTask(task); // Start the new task and return the id
 ```
 
@@ -43,9 +43,12 @@ This method will start a new ParticleTask that displays a cube of flame particle
 
 # Currently built-in ParticleTask implementations
 
+**Please note that only [WorldTasks](#WorldTask) has access to the world. Every other ParticleTask will display the particles in every world since [Mojang doesn't save the world id in the packet](https://wiki.vg/Protocol#Particle_2)**
+
 | Class name                    | Short explanation                                                  |
 |:-----------------------------:|:-------------------------------------------------------------------|
 | [GlobalTask](#GlobalTask)     | Displays the particle to every player that is currently online.    |
+| [WorldTask](#WorldTask)       | Displays the particle to every player in a specific world. 	     |
 | [TargetedTask](#TargetedTask) | Displays the particle to the provided list of players.             |
 | [SingularTask](#SingularTask) | Only displays the particles to one specific player.                |
 | [FilteredTask](#FilteredTask) | Only displays the particles to players that match the given filter.|
@@ -56,6 +59,10 @@ If you have any suggestions for more task implementations, please open an issue 
 ## GlobalTask
 
 A GlobalTask is the simplest implementation of the ParticleTask class. It displays the particles to every player that is currently online. The constructor only needs the packets and the tick delay.
+
+## WorldTask
+
+WorldTasks are the same as GlobalTasks except they only send the packets to players in a specific world instead of every player that is online.
 
 ## TargetedTask
 
