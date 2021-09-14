@@ -35,7 +35,7 @@ public int startCubeTask(World world, Vector start, Vector end) {
 
 Or the old fashioned way:
 ```java
-ParticleTask task = new WorldTask(packets, 5, world); // Create a new GlobalTask with a tick delay of 5
+ParticleTask task = new WorldTask(packets, 5, world); // Create a new WorldTask with a tick delay of 5
 return TaskManager.getTaskManager().startTask(task); // Start the new task and return the id
 ```
 
